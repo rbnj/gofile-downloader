@@ -909,7 +909,7 @@ class Manager:
             else:
                 break
 
-        if not response and response["status"] != "ok":
+        if not response or response.get("status") != "ok":
             die("Account creation failed!")
 
         self._session.cookies.set("Cookie", f"accountToken={response['data']['token']}")
